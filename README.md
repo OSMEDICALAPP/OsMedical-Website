@@ -1,2 +1,2 @@
 # OsMedical-Website
-the repository for my OsMedical app 
+the repository for my OsMedical app updates
