@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087d3c">
+<meta name="description" content="The official OsMedical website. Discover the app, learn how to use it and download the latest version.">
+<title>OsMedical | Official Website</title>
+
+<style>
+:root {
+  --green:#087d3c;
+  --dark:#064d2a;
+  --light:#eaf8ef;
+  --text:#183126;
+  --muted:#68786e;
+  --white:#fff;
+  --border:#e3ebe5;
+}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#f8fbf9;color:var(--text);line-height:1.65}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+
+header{
+  position:sticky;top:0;z-index:10;background:white;
+  border-bottom:1px solid var(--border)
+}
+nav{
+  max-width:1150px;margin:auto;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between
+}
+.logo{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:800;color:var(--green)}
+.logo-icon{
+  background:var(--green);color:white;width:40px;height:40px;
+  border-radius:11px;display:grid;place-items:center;font-size:27px
+}
+.links{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:600}
+.links a:hover{color:var(--green)}
+.links .nav-btn{background:var(--green);color:white;padding:10px 16px;border-radius:8px}
+.menu{display:none;border:0;background:none;font-size:27px;color:var(--green)}
+
+.hero{
+  background:linear-gradient(125deg,#064322,#087d3c 65%,#12a45a);
+  color:white;padding:85px 22px
+}
+.hero-inner{
+  max-width:1100px;margin:auto;display:grid;
+  grid-template-columns:1.3fr .7fr;gap:40px;align-items:center
+}
+.tag{
+  display:inline-block;background:#ffffff20;border:1px solid #ffffff50;
+  border-radius:30px;padding:7px 14px;font-size:12px;margin-bottom:22px
+}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.13;margin-bottom:20px}
+.hero h1 span{color:#a9ffc5}
+.hero p{color:#e3f5e8;max-width:590px;font-size:17px;margin-bottom:28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:13px 21px;border-radius:8px;display:inline-block;font-weight:bold}
+.primary{background:white;color:var(--green)}
+.secondary{border:1px solid white;color:white}
+.hero-art{
+  border:1px solid #ffffff55;background:#ffffff16;border-radius:25px;
+  padding:35px;text-align:center
+}
+.hero-art .cross{font-size:115px;font-weight:bold;line-height:1.2}
+.hero-art h2{font-size:23px}
+
+.container{max-width:1100px;margin:auto;padding:65px 22px}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:31px;margin-bottom:8px}
+.heading p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:14px;padding:25px;transition:.2s
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 28px #064d2a12}
+.card-icon{font-size:31px;margin-bottom:12px}
+.card h3{margin-bottom:8px;font-size:18px}
+.card p{font-size:14px;color:var(--muted)}
+.card a{color:var(--green);font-weight:bold;font-size:13px;display:inline-block;margin-top:13px}
+
+.download-area{background:var(--light);padding:65px 20px}
+.download-box{
+  max-width:750px;margin:auto;background:white;text-align:center;
+  border-radius:20px;padding:35px 22px
+}
+.app-icon{
+  width:82px;height:82px;margin:0 auto 17px;background:var(--green);
+  color:white;display:grid;place-items:center;border-radius:20px;font-size:55px
+}
+.download-box h2{font-size:29px}
+.download-box>p{color:var(--muted);margin:8px 0}
+.version{
+  display:flex;justify-content:center;gap:20px;flex-wrap:wrap;
+  margin:22px 0;font-size:13px;color:var(--muted)
+}
+.download-btn{
+  display:inline-block;background:var(--green);color:white;
+  padding:15px 25px;border-radius:9px;font-weight:bold
+}
+.download-btn:hover{background:var(--dark)}
+.small{font-size:12px!important;color:var(--muted);margin-top:12px}
+.release{
+  text-align:left;background:#f7faf8;padding:20px;
+  border-radius:12px;margin-top:25px
+}
+.release ul{padding-left:22px;font-size:14px}
+
+.guide-step{
+  background:white;border:1px solid var(--border);
+  border-radius:13px;padding:23px
+}
+.number{
+  width:35px;height:35px;background:var(--green);color:white;
+  display:grid;place-items:center;border-radius:50%;margin-bottom:12px
+}
+.guide-step p{font-size:14px;color:var(--muted)}
+
+.faq{max-width:800px;margin:auto}
+details{
+  background:white;border:1px solid var(--border);
+  border-radius:10px;margin-bottom:12px;padding:17px
+}
+summary{font-weight:bold;cursor:pointer}
+details p{font-size:14px;color:var(--muted);margin-top:12px}
+
+.contact{
+  background:#073d25;color:white;padding:60px 20px;text-align:center
+}
+.contact p{color:#d8ebdf;margin:12px auto 23px}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.contact-links a{border:1px solid #ffffff55;padding:11px 16px;border-radius:8px;font-size:14px}
+footer{background:#042c1b;color:#d0e1d6;text-align:center;padding:23px;font-size:13px}
+footer strong{color:white}
+
+@media(max-width:760px){
+  .menu{display:block}
+  .links{
+    display:none;position:absolute;top:68px;left:0;right:0;
+    background:white;padding:22px;flex-direction:column;align-items:stretch;
+    border-bottom:1px solid var(--border)
+  }
+  .links.show{display:flex}
+  .hero-inner{grid-template-columns:1fr}
+  .hero{padding:65px 20px}
+  .hero-art{max-width:340px;margin:auto}
+  .grid{grid-template-columns:1fr}
+  .container{padding:48px 18px}
+  .heading h2{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <a href="#home" class="logo">
+    <span class="logo-icon">+</span> OsMedical
+  </a>
+
+  <button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+
+  <div class="links" id="links">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#features" onclick="closeMenu()">About the App</a>
+    <a href="#guide" onclick="closeMenu()">User Guide</a>
+    <a href="#download" onclick="closeMenu()">Downloads</a>
+    <a href="#faq" onclick="closeMenu()">FAQs</a>
+    <a href="#contact" class="nav-btn" onclick="closeMenu()">Support</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-inner">
+  <div>
+    <span class="tag">THE OFFICIAL OSMEDICAL WEBSITE</span>
+    <h1>Medical Learning, <span>Made Accessible.</span></h1>
+    <p>
+      Welcome to OsMedical. Discover your medical learning companion,
+      explore its features, learn how to use it and download the
+      latest Android application.
+    </p>
+    <div class="actions">
+      <a href="#download" class="btn primary">Download OsMedical ↓</a>
+      <a href="#guide" class="btn secondary">Explore User Guide</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="cross">+</div>
+    <h2>OSMEDICAL</h2>
+    <p>Learn. Practice. Revise. Become Better.</p>
+  </div>
+</div>
+</section>
+
+<section class="container" id="features">
+<div class="heading">
+  <h2>Discover OsMedical</h2>
+  <p>Everything you need to know about your medical learning companion.</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-icon">📚</div>
+    <h3>Medical Notes</h3>
+    <p>Access educational notes designed to support your medical studies.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🧠</div>
+    <h3>Quizzes & MCQs</h3>
+    <p>Practise questions and test your understanding.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🩺</div>
+    <h3>Disease Library</h3>
+    <p>Explore educational information about different diseases.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">💊</div>
+    <h3>Drug Database</h3>
+    <p>Explore medicine classifications and important drug information.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🏥</div>
+    <h3>Clinical Procedures</h3>
+    <p>Study clinical skills and practical medical procedures.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🔬</div>
+    <h3>Medical Resources</h3>
+    <p>Explore first aid, laboratory resources and medical atlas content.</p>
+  </div>
+</div>
+</section>
+
+<section class="download-area" id="download">
+<div class="download-box">
+  <div class="app-icon">+</div>
+  <h2>Download OsMedical</h2>
+  <p>Get the official Android application.</p>
+
+  <div class="version">
+    <span>Version: <strong id="version">1.0</strong></span>
+    <span>Platform: Android</span>
+    <span>Format: APK</span>
+  </div>
+
+  <!-- APK DOWNLOAD LINK WILL BE ADDED AFTER HOSTING -->
+  <a href="#" class="download-btn" id="apkButton">
+    ↓ Download APK
+  </a>
+
+  <p class="small" id="downloadMessage">
+    Official download link will be activated when the APK is uploaded.
+  </p>
+
+  <div class="release">
+    <h3>Latest Release Notes</h3>
+    <ul id="releaseNotes">
+      <li>Initial OsMedical release.</li>
+      <li>Access medical learning resources.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="container" id="guide">
+<div class="heading">
+  <h2>OsMedical User Guide</h2>
+  <p>Learn how to get started with the application.</p>
+</div>
+
+<div class="grid">
+  <div class="guide-step">
+    <div class="number">1</div>
+    <h3>Install the App</h3>
+    <p>Download the official APK, open it and follow Android's installation instructions.</p>
+  </div>
+
+  <div class="guide-step">
+    <div class="number">2</div>
+    <h3>Explore the Homepage</h3>
+    <p>Discover the available learning tools and navigate through the application.</p>
+  </div>
+
+  <div class="guide-step">
+    <div class="number">3</div>
+    <h3>Start Learning</h3>
+    <p>Open your preferred section and use its available educational resources.</p>
+  </div>
+
+  <div class="guide-step">
+    <div class="number">4</div>
+    <h3>Practise Questions</h3>
+    <p>Use the quiz and MCQ features to assess your understanding.</p>
+  </div>
+
+  <div class="guide-step">
+    <div class="number">5</div>
+    <h3>Explore Clinical Tools</h3>
+    <p>Study clinical procedures, diseases, drugs and other available resources.</p>
+  </div>
+
+  <div class="guide-step">
+    <div class="number">6</div>
+    <h3>Keep Updated</h3>
+    <p>Visit this official website regularly to check for new APK releases.</p>
+  </div>
+</div>
+</section>
+
+<section class="container" id="faq">
+<div class="heading">
+  <h2>Frequently Asked Questions</h2>
+  <p>Answers to common questions about OsMedical.</p>
+</div>
+
+<div class="faq">
+  <details>
+    <summary>What is OsMedical?</summary>
+    <p>OsMedical is a medical educational application designed to support students with learning and revision resources.</p>
+  </details>
+
+  <details>
+    <summary>How do I download OsMedical?</summary>
+    <p>Visit the Downloads section of this website and use the official APK download link when available.</p>
+  </details>
+
+  <details>
+    <summary>How do I update the application?</summary>
+    <p>Check this website for the latest release and download its APK. Install the update over your existing installation where Android permits.</p>
+  </details>
+
+  <details>
+    <summary>Is OsMedical a replacement for medical training?</summary>
+    <p>No. It is an educational companion and does not replace professional medical training or clinical supervision.</p>
+  </details>
+
+  <details>
+    <summary>Where can I get assistance?</summary>
+    <p>Contact the OsMedical support team through the contact details below.</p>
+  </details>
+</div>
+</section>
+
+<section class="container" id="about">
+<div class="heading">
+  <h2>About OsMedical</h2>
+  <p>Learn. Practice. Revise. Become Better.</p>
+</div>
+<p style="max-width:800px;margin:auto;text-align:center;color:#68786e">
+  OsMedical is an educational initiative founded by Ahumuza Oscar,
+  with a vision of making medical learning resources more accessible
+  to students in Uganda, across Africa and beyond.
+  <br><br>
+  We believe that access to organized learning resources and
+  consistent practice can help students become better prepared
+  for their medical education journey.
+</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Need Help?</h2>
+  <p>Contact us for assistance, feedback and enquiries.</p>
+  <div class="contact-links">
+    <a href="mailto:osmedical100@gmail.com">✉ Email</a>
+    <a href="https://wa.me/256768239918" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.facebook.com/search/top?q=OsMedical%20official" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://x.com/ahumuzaoscar250" target="_blank" rel="noopener">X / Twitter</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>OsMedical</strong></p>
+  <p>Learn. Practice. Revise. Become Better.</p>
+  <p>© <span id="year"></span> OsMedical. All rights reserved.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("links").classList.toggle("show");
+}
+
+function closeMenu(){
+  document.getElementById("links").classList.remove("show");
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/*
+  WEBSITE RELEASE SETTINGS
+
+  These are temporary settings.
+  We will connect the secure APK publishing
+  workflow in a later stage.
+*/
+
+const RELEASE = {
+  version: "1.0",
+  apkUrl: "",
+  notes: [
+    "Initial OsMedical release.",
+    "Access medical learning resources."
+  ]
+};
+
+document.getElementById("version").textContent = RELEASE.version;
+
+const list = document.getElementById("releaseNotes");
+list.innerHTML = "";
+
+RELEASE.notes.forEach(function(note){
+  const item = document.createElement("li");
+  item.textContent = note;
+  list.appendChild(item);
+});
+
+const apkButton = document.getElementById("apkButton");
+const message = document.getElementById("downloadMessage");
+
+if(RELEASE.apkUrl){
+  apkButton.href = RELEASE.apkUrl;
+  message.textContent = "Download the official OsMedical APK.";
+}else{
+  apkButton.addEventListener("click",function(event){
+    event.preventDefault();
+    alert("The official APK download link is being prepared. Please check again soon.");
+  });
+}
+</script>
+
+</body>
+</html>
