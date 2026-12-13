@@ -253,18 +253,18 @@ footer strong{color:white}
   <p>Get the official Android application.</p>
 
   <div class="version">
-    <span>Version: <strong id="version">1.0</strong></span>
+    <span>Version: <strong id="version">1.0.0</strong></span>
     <span>Platform: Android</span>
     <span>Format: APK</span>
   </div>
 
-  <!-- APK DOWNLOAD LINK WILL BE ADDED AFTER HOSTING -->
-  <a href="#" class="download-btn" id="apkButton">
+  <a href="https://github.com/OSMEDICALAPP/OsMedical-Website/releases/download/v1.0.0/app-release.apk"
+     class="download-btn" id="apkButton">
     ↓ Download APK
   </a>
 
   <p class="small" id="downloadMessage">
-    Official download link will be activated when the APK is uploaded.
+    Download the official OsMedical APK.
   </p>
 
   <div class="release">
@@ -336,7 +336,7 @@ footer strong{color:white}
 
   <details>
     <summary>How do I download OsMedical?</summary>
-    <p>Visit the Downloads section of this website and use the official APK download link when available.</p>
+    <p>Visit the Downloads section of this website and use the official APK download link.</p>
   </details>
 
   <details>
@@ -400,47 +400,98 @@ function closeMenu(){
   document.getElementById("links").classList.remove("show");
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
-/*
-  WEBSITE RELEASE SETTINGS
-
-  These are temporary settings.
-  We will connect the secure APK publishing
-  workflow in a later stage.
-*/
-const RELEASE = {
+// Existing working release: fallback until a published release exists.
+const DEFAULT_RELEASE = {
   version: "1.0.0",
-  apkUrl: "https://github.com/OSMEDICALAPP/OsMedical-Website/releases/download/v1.0.0/app-release.apk",
-  notes: [
-    "Initial OsMedical release.",
-    "Access medical learning resources."
-  ]
+  downloadUrl: "https://github.com/OSMEDICALAPP/OsMedical-Website/releases/download/v1.0.0/app-release.apk",
+  releaseNotes: "Initial OsMedical release.\nAccess medical learning resources."
 };
 
-document.getElementById("version").textContent = RELEASE.version;
+function validDownloadUrl(value){
+  try {
+    const url = new URL(value);
 
-const list = document.getElementById("releaseNotes");
-list.innerHTML = "";
+    return url.protocol === "https:" &&
+      ["github.com", "objects.githubusercontent.com"]
+      .includes(url.hostname);
 
-RELEASE.notes.forEach(function(note){
-  const item = document.createElement("li");
-  item.textContent = note;
-  list.appendChild(item);
-});
-
-const apkButton = document.getElementById("apkButton");
-const message = document.getElementById("downloadMessage");
-
-if(RELEASE.apkUrl){
-  apkButton.href = RELEASE.apkUrl;
-  message.textContent = "Download the official OsMedical APK.";
-}else{
-  apkButton.addEventListener("click",function(event){
-    event.preventDefault();
-    alert("The official APK download link is being prepared. Please check again soon.");
-  });
+  } catch {
+    return false;
+  }
 }
+
+function displayRelease(release){
+  const version = document.getElementById("version");
+  const list = document.getElementById("releaseNotes");
+  const button = document.getElementById("apkButton");
+  const message = document.getElementById("downloadMessage");
+
+  version.textContent = release.version;
+
+  list.replaceChildren();
+
+  const notes = String(release.releaseNotes || "")
+    .split(/\r?\n/)
+    .map(note => note.trim())
+    .filter(Boolean);
+
+  if(notes.length === 0){
+    notes.push("Latest OsMedical release.");
+  }
+
+  notes.forEach(function(note){
+    const item = document.createElement("li");
+    item.textContent = note;
+    list.appendChild(item);
+  });
+
+  button.href = release.downloadUrl;
+  button.textContent = "↓ Download OsMedical APK";
+  button.style.opacity = "1";
+  button.style.pointerEvents = "auto";
+  button.setAttribute("aria-disabled", "false");
+
+  message.textContent =
+    "Download the official OsMedical version " +
+    release.version + ".";
+}
+
+async function loadLatestRelease(){
+  // Immediately display the existing working release.
+  displayRelease(DEFAULT_RELEASE);
+
+  try {
+    const response = await fetch(
+      "/release.json?v=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if(!response.ok){
+      return;
+    }
+
+    const release = await response.json();
+
+    if(
+      !release.version ||
+      !release.downloadUrl ||
+      !validDownloadUrl(release.downloadUrl)
+    ){
+      return;
+    }
+
+    displayRelease(release);
+
+  } catch(error){
+    // Keep the existing release if the update information is unavailable.
+    console.warn("Using default OsMedical release:", error);
+  }
+}
+
+loadLatestRelease();
 </script>
 
 </body>
