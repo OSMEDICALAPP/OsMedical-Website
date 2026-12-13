@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OsMedical | Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f8f2;color:#173b25;
+}
+header{
+ background:#075c2c;color:white;
+ padding:22px;text-align:center;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;color:#d7f5df}
+.container{
+ max-width:650px;margin:35px auto;padding:15px;
+}
+.card{
+ background:white;padding:25px;border-radius:15px;
+ box-shadow:0 4px 18px #00000012;margin-bottom:20px;
+}
+h2{color:#087b38;margin-top:0}
+label{display:block;font-weight:bold;margin:17px 0 7px}
+input,textarea{
+ width:100%;padding:13px;border:1px solid #cbdccc;
+ border-radius:8px;font-size:15px;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+ width:100%;padding:14px;border:0;border-radius:8px;
+ background:#07883e;color:white;font-size:16px;
+ font-weight:bold;margin-top:18px;cursor:pointer;
+}
+button:disabled{opacity:.6}
+.secondary{background:#315c40}
+#dashboard{display:none}
+#message{margin-top:15px;line-height:1.5}
+.small{font-size:13px;color:#63776a}
+footer{text-align:center;padding:25px;color:#66786a}
+</style>
+</head>
+<body>
+
+<header>
+<h1>OsMedical Admin</h1>
+<p>Official Release Management Centre</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="login">
+<h2>Administrator Login</h2>
+<p>Enter your private administrator password.</p>
+
+<label for="password">Admin Password</label>
+<input type="password" id="password"
+placeholder="Enter admin password" autocomplete="current-password">
+
+<button onclick="login()">Login Securely</button>
+<div id="loginMessage"></div>
+</section>
+
+<section class="card" id="dashboard">
+<h2>Publish New Release</h2>
+<p class="small">Enter the details of the latest OsMedical APK.</p>
+
+<label for="version">App Version</label>
+<input id="version" placeholder="Example: 1.1">
+
+<label for="downloadUrl">APK Download URL</label>
+<input id="downloadUrl" type="url"
+placeholder="https://github.com/...">
+
+<label for="notes">Release Notes</label>
+<textarea id="notes"
+placeholder="What's new in this version?"></textarea>
+
+<button id="publishButton" onclick="publishRelease()">
+Publish New Release
+</button>
+
+<div id="message"></div>
+
+<button class="secondary" onclick="logout()">Logout</button>
+</section>
+
+</div>
+
+<footer>
+OsMedical © 2026 | Learn. Practice. Revise. Become Better.
+</footer>
+
+<script>
+let adminPassword = "";
+
+async function login(){
+ const password = document.getElementById("password").value;
+ const message = document.getElementById("loginMessage");
+
+ if(!password){
+   message.textContent="Please enter your password.";
+   return;
+ }
+
+ message.textContent="Checking credentials...";
+
+ try{
+   const response = await fetch(
+     "/.netlify/functions/publish-release",
+     {
+       method:"POST",
+       headers:{
+         "Content-Type":"application/json",
+         "x-admin-password":password
+       },
+       body:JSON.stringify({})
+     }
+   );
+
+   if(response.status === 401){
+     message.textContent="Incorrect password.";
+     return;
+   }
+
+   if(response.status === 405){
+     message.textContent="Server function is responding.";
+   }else if(response.status === 400){
+     message.textContent="Server connected. Login accepted.";
+   }else if(response.status === 500 &&
+            response.headers.get("content-type")?.includes("application/json")){
+     const data=await response.json();
+     if(data.error?.includes("configuration")){
+       message.textContent="Server configuration needs attention.";
+       return;
+     }
+   }else if(!response.ok){
+     message.textContent="Could not verify login. Check deployment.";
+     return;
+   }
+
+   adminPassword=password;
+   document.getElementById("login").style.display="none";
+   document.getElementById("dashboard").style.display="block";
+
+ }catch(error){
+   message.textContent="Connection failed. Check your internet.";
+ }
+}
+
+async function publishRelease(){
+ const version=document.getElementById("version").value.trim();
+ const downloadUrl=document.getElementById("downloadUrl").value.trim();
+ const releaseNotes=document.getElementById("notes").value.trim();
+ const message=document.getElementById("message");
+ const button=document.getElementById("publishButton");
+
+ if(!version || !downloadUrl){
+   message.textContent="Version and download URL are required.";
+   return;
+ }
+
+ if(!confirm("Are you sure you want to publish this release?")) return;
+
+ button.disabled=true;
+ button.textContent="Publishing...";
+ message.textContent="Please wait...";
+
+ try{
+   const response=await fetch(
+     "/.netlify/functions/publish-release",
+     {
+       method:"POST",
+       headers:{
+         "Content-Type":"application/json",
+         "x-admin-password":adminPassword
+       },
+       body:JSON.stringify({
+         version,
+         downloadUrl,
+         releaseNotes
+       })
+     }
+   );
+
+   const data=await response.json();
+
+   if(!response.ok){
+     throw new Error(data.error || "Publishing failed.");
+   }
+
+   message.textContent="Success! OsMedical release "+version+
+     " has been published.";
+
+   document.getElementById("version").value="";
+   document.getElementById("downloadUrl").value="";
+   document.getElementById("notes").value="";
+
+ }catch(error){
+   message.textContent="Error: "+error.message;
+ }finally{
+   button.disabled=false;
+   button.textContent="Publish New Release";
+ }
+}
+
+function logout(){
+ adminPassword="";
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("login").style.display="block";
+ document.getElementById("password").value="";
+ document.getElementById("loginMessage").textContent="";
+}
+</script>
+
+</body>
+</html>
