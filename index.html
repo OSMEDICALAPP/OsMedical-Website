@@ -14,6 +14,9 @@
 <link rel="shortcut icon" href="/osmedical_icon.png">
 <link rel="apple-touch-icon" href="/osmedical_icon.png">
 
+<!-- PRELOAD MAIN OSMEDICAL LOGO -->
+<link rel="preload" as="image" href="/osmedical_icon.png" fetchpriority="high">
+
 <style>
 :root {
   --green:#087d3c;
@@ -176,7 +179,14 @@ footer strong{color:white}
 <header>
 <nav>
   <a href="#home" class="logo">
-    <img src="/osmedical_icon.png" class="logo-icon" alt="OsMedical Logo">
+    <img
+      src="/osmedical_icon.png"
+      class="logo-icon"
+      alt="OsMedical Logo"
+      width="40"
+      height="40"
+      fetchpriority="high"
+      decoding="async">
     OsMedical
   </a>
 
@@ -266,7 +276,14 @@ footer strong{color:white}
 
 <section class="download-area" id="download">
 <div class="download-box">
-  <img src="/osmedical_icon.png" class="app-icon" alt="OsMedical App Icon">
+  <img
+    src="/osmedical_icon.png"
+    class="app-icon"
+    alt="OsMedical App Icon"
+    width="82"
+    height="82"
+    loading="lazy"
+    decoding="async">
 
   <h2>Download OsMedical</h2>
   <p>Get the official Android application.</p>
