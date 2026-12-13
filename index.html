@@ -6,7 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087d3c">
 <meta name="description" content="The official OsMedical website. Discover the app, learn how to use it and download the latest version.">
+
 <title>OsMedical | Official Website</title>
+
+<!-- OSMEDICAL WEBSITE ICONS -->
+<link rel="icon" type="image/png" href="/osmedical_icon.png">
+<link rel="shortcut icon" href="/osmedical_icon.png">
+<link rel="apple-touch-icon" href="/osmedical_icon.png">
 
 <style>
 :root {
@@ -33,8 +39,10 @@ nav{
 }
 .logo{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:800;color:var(--green)}
 .logo-icon{
-  background:var(--green);color:white;width:40px;height:40px;
-  border-radius:11px;display:grid;place-items:center;font-size:27px
+  width:40px;height:40px;
+  object-fit:contain;
+  border-radius:11px;
+  display:block;
 }
 .links{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:600}
 .links a:hover{color:var(--green)}
@@ -88,8 +96,8 @@ nav{
   border-radius:20px;padding:35px 22px
 }
 .app-icon{
-  width:82px;height:82px;margin:0 auto 17px;background:var(--green);
-  color:white;display:grid;place-items:center;border-radius:20px;font-size:55px
+  width:82px;height:82px;margin:0 auto 17px;
+  display:block;object-fit:contain;border-radius:20px;
 }
 .download-box h2{font-size:29px}
 .download-box>p{color:var(--muted);margin:8px 0}
@@ -127,7 +135,6 @@ details{
 summary{font-weight:bold;cursor:pointer}
 details p{font-size:14px;color:var(--muted);margin-top:12px}
 
-/* Added download instructions */
 .download-instructions{
   text-align:left;background:#f7faf8;padding:22px;
   border-radius:12px;margin-top:22px
@@ -169,7 +176,8 @@ footer strong{color:white}
 <header>
 <nav>
   <a href="#home" class="logo">
-    <span class="logo-icon">+</span> OsMedical
+    <img src="/osmedical_icon.png" class="logo-icon" alt="OsMedical Logo">
+    OsMedical
   </a>
 
   <button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
@@ -258,7 +266,8 @@ footer strong{color:white}
 
 <section class="download-area" id="download">
 <div class="download-box">
-  <div class="app-icon">+</div>
+  <img src="/osmedical_icon.png" class="app-icon" alt="OsMedical App Icon">
+
   <h2>Download OsMedical</h2>
   <p>Get the official Android application.</p>
 
@@ -285,7 +294,6 @@ footer strong{color:white}
     </ul>
   </div>
 
-  <!-- Added download and installation guide -->
   <div class="download-instructions">
     <h3>How to Download & Install OsMedical</h3>
 
@@ -465,7 +473,6 @@ function closeMenu(){
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-// Existing working release: fallback until a published release exists.
 const DEFAULT_RELEASE = {
   version: "1.0.0",
   downloadUrl: "https://github.com/OSMEDICALAPP/OsMedical-Website/releases/download/v1.0.0/app-release.apk",
@@ -522,7 +529,6 @@ function displayRelease(release){
 }
 
 async function loadLatestRelease(){
-  // Immediately display the existing working release.
   displayRelease(DEFAULT_RELEASE);
 
   try {
@@ -548,7 +554,6 @@ async function loadLatestRelease(){
     displayRelease(release);
 
   } catch(error){
-    // Keep the existing release if the update information is unavailable.
     console.warn("Using default OsMedical release:", error);
   }
 }
